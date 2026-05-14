@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Status da Conta | NextPlay</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0A0A0A;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(18, 18, 18, 0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 28px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #94A3B8;
+            line-height: 1.5;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563FF, #7c3aed, #FF3B3B);
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        {% if status == "conta_criada" %}
+            <h1>Conta criada com sucesso</h1>
+            <p>A conta {{ email }} foi cadastrada e já está logada.</p>
+
+        {% elif status == "conta_logada" %}
+            <h1>Conta logada com sucesso</h1>
+            <p>Bem-vindo, {{ email }}. Seu login foi reconhecido pelo Django.</p>
+
+        {% elif status == "conta_nao_existente" %}
+            <h1>Conta não existente</h1>
+            <p>A conta {{ email }} não foi encontrada no banco Railway.</p>
+
+        {% elif status == "senha_incorreta" %}
+            <h1>Senha incorreta</h1>
+            <p>A conta {{ email }} existe, mas a senha digitada está errada.</p>
+
+        {% elif status == "conta_existente" %}
+            <h1>Conta já existente</h1>
+            <p>A conta {{ email }} já está cadastrada. Tente fazer login.</p>
+
+        {% else %}
+            <h1>Status desconhecido</h1>
+            <p>Nenhuma informação de login foi recebida.</p>
+        {% endif %}
+
+        {% if usuario_logado %}
+            <p>Usuário autenticado na sessão do Django.</p>
+            <a href="/logout/">Sair</a>
+        {% else %}
+            <a href="/login/">Voltar para o login</a>
+        {% endif %}
+    </main>
+</body>
+</html>

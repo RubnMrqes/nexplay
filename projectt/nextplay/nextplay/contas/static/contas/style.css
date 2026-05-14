@@ -1,0 +1,12 @@
+.is-loading .btn-text { 
+    display: none; 
+}
+
+.is-loading .loader { 
+    display: block; 
+}
+
+.is-loading { 
+    pointer-events: none; 
+    opacity: 0.8; 
+}  
